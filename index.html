@@ -104,6 +104,9 @@ nav a{text-shadow:0 1px 4px #000}
 .btn.ok{background:linear-gradient(170deg,#25d572,#0b7a3d)}.btn.no{background:linear-gradient(170deg,#ff4650,#8e0710)}
 .badge{font-size:11px;font-weight:800;padding:2px 10px;border-radius:99px;border:1px solid;text-transform:uppercase;white-space:nowrap;align-self:flex-start}.pending{color:#ffc53d}.approved{color:#3dff94}.rejected{color:#ff6a72}
 .notice{margin-top:18px;text-align:left;font-size:13.500px}
+.sc .schead{display:flex;align-items:center;gap:12px}.sc .scid{flex:1;min-width:0}.scid small,.amt small{display:block;font-size:11px;color:var(--mute)}.scid b{display:block;font-size:17px;overflow-wrap:anywhere}
+.amt{text-align:right;max-width:38%}.amt b{display:block;font-size:19px;color:#ff6a72;overflow-wrap:anywhere}.sc .acts2 .btn{border-radius:16px}
+.tick{width:18px;height:18px;vertical-align:-3px;margin-left:5px;flex:0 0 auto}
 footer{text-shadow:0 1px 3px #000,0 0 10px #000}footer p,footer small{color:#e4e4ea}footer a{color:#fff;text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:3px}
 </style>
 </head>
@@ -204,6 +207,10 @@ const icon=h=>$(`nav a[href="#${h}"] svg`).outerHTML;
 const empty=(i,a,b)=>`<div class="g card empty">${i}<b>${esc(a)}</b><p>${esc(b)}</p></div>`;
 const avatar=m=>safeImg(m.logo_url)?`<img class="av" src="${esc(safeImg(m.logo_url))}" alt="">`:`<span class="av">${esc((m.name||m.username||"M").replace("@","").slice(0,1).toUpperCase())}</span>`;
 const ext=(u,label,cls)=>safeUrl(u)?`<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`:"";
+const profileUrl=d=>{const u=String(d.username||"").trim().replace(/^@/,""),ok=/^[A-Za-z0-9_.]{3,32}$/.test(u)&&String(d.username).trim().startsWith("@");
+ if(d.platform=="Instagram"&&ok)return"https://instagram.com/"+u;if(d.platform=="Telegram"&&ok)return"https://t.me/"+u;return /^\d{4,20}$/.test(d.tg_id||"")?"tg://user?id="+d.tg_id:""};
+const scard=(d,extra="")=>{const p=profileUrl(d);return`<div class="g card sc"><div class="schead"><span class="av">${esc(String(d.username).replace("@","").slice(0,1).toUpperCase())}</span><div class="scid"><small>UID: ${esc(d.tg_id||"N/A")}</small><b>${esc(d.username)}</b></div><div class="amt"><b>${esc(d.amount||"N/A")}</b><small>Scam value</small></div></div>${extra}<div class="acts2">${p?`<a class="btn p" href="${esc(p)}"${p.startsWith("https")?' target="_blank" rel="noopener noreferrer"':""}>View Profile</a>`:`<button class="btn g" disabled>No Profile</button>`}<a class="btn g" href="proof.html?id=${+d.id}">View Proofs</a></div></div>`};
+const TICK='<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Verified middleman"><path fill="#1d9bf0" d="M12 1.500l2.600 2 3.300-.100 1 3.100 2.700 1.900-1.100 3.100 1.100 3.100-2.700 1.900-1 3.100-3.300-.100-2.600 2-2.600-2-3.300.100-1-3.100-2.700-1.900 1.100-3.100L2.400 8.400l2.700-1.900 1-3.100 3.300.100z"/><path fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="M7.800 12.200l2.800 2.800 5.600-5.800"/></svg>';
 /* liquid background (WebGL, low resolution so it stays light; CSS gradient is the fallback) */
 const cv=$("#fx"),gl=cv.getContext("webgl",{antialias:false,powerPreference:"low-power"});
 let uT,uR,uC;
@@ -231,8 +238,8 @@ addEventListener("resize",size);size();requestAnimationFrame(loop);
 
 addEventListener("resize",size);size();requestAnimationFrame(loop);
 let reports=[],mms=[],page=1,seen=null;
-const card=d=>`<div class="g card item"><div class="top"><b>${esc(d.username)}</b><span class="tag">SCAMMER</span></div><p>${d.tg_id?"ID: "+esc(d.tg_id)+" | ":""}${esc(d.platform)}</p><p>${esc(d.reason)}</p>${safeUrl(d.evidence_url)?`<div class="acts2">${ext(d.evidence_url,"View Proof","g")}</div>`:""}</div>`;
-const mmCard=m=>`<div class="g card"><div class="who">${avatar(m)}<div><b>${esc(m.name||m.username)}</b><small>${esc(m.username)}</small></div></div><div class="acts2">${ext(m.contact_url,"Contact","p")}${ext(m.vouch_url,"Vouches","g")}</div></div>`;
+const card=d=>scard(d);
+const mmCard=m=>`<div class="g card"><div class="who">${avatar(m)}<div><b>${esc(m.name||m.username)}${TICK}</b><small>${esc(m.username)}</small></div></div><div class="acts2">${ext(m.contact_url,"Contact","p")}${ext(m.vouch_url,"Vouches","g")}</div></div>`;
 function render(){const q=$("#q").value.trim().toLowerCase(),f=reports.filter(d=>[d.username,d.tg_id,d.platform].join(" ").toLowerCase().includes(q));
  const per=+CONF.per||5,max=Math.max(1,Math.ceil(f.length/per));page=Math.min(page,max);
  $("#items").innerHTML=f.slice((page-1)*per,page*per).map(card).join("")||empty(icon("list"),q?"No matching reports":"No reports yet","An empty result does not guarantee that a person is safe.");
@@ -251,6 +258,7 @@ async function load(){try{const [c,r,m]=await Promise.all([db.settings(),db.list
  CONF=c;reports=ok;mms=m;applyLook();content();render()}catch(e){toast("Could not load data. Check your connection.")}}
 $("#q").oninput=()=>{page=1;render()};$("#pager").onclick=e=>{const p=e.target.dataset.p;if(p){page=+p;render();scrollTo(0,0)}};
 $("#go").onclick=()=>{$("#intro").remove();document.body.classList.remove("intro-open");scrollTo(0,0);paint()};
+if(location.hash.length>1)$("#go").click();
 function toggle(id,key,apply){const el=$(id);el.checked=store.get(key)=="1";el.onchange=()=>{store.set(key,el.checked?"1":"0");apply&&apply(el.checked)}}
 toggle("#ntf","ntf",askNotify);toggle("#snd","snd",v=>v&&beep());toggle("#calm","calm",v=>{calm=v;applyLook()});
 $("#fs").value=store.get("fs")||"1";$("main").style.zoom=$("#fs").value;$("#fs").onchange=e=>{store.set("fs",e.target.value);$("main").style.zoom=e.target.value};
