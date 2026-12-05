@@ -110,7 +110,7 @@ async function load(){const id=parseInt(new URLSearchParams(location.search).get
   const p=profileUrl(d),list=(d.proofs||[]).map(media).join(""),link=safeUrl(d.evidence_url);
   document.title=d.username+" | Proofs";
   out.innerHTML=`<div class="head"><div><small>UID: ${esc(d.tg_id||"N/A")}</small><b>${esc(d.username)}</b><small>${esc(d.platform)}</small></div><div class="amt"><small>Scam value</small><b>${esc(d.amount||"N/A")}</b></div></div>
-  <div class="links">${p?`<a href="${esc(p)}">View Profile</a>`:""}<a href="index.html#mm">Trusted Middlemen</a></div>
+  <div class="links">${p?`<a href="${esc(p)}">View Profile</a>`:""}<a href="index.html#mm">Trusted Middlemen</a><a href="https://t.me/fraudsreportbot?start=appeal_${+d.id}" target="_blank" rel="noopener">Appeal</a><a href="index.html#rules">Rules</a></div>
   <h2>About this scam</h2><p class="reason">${esc(d.reason)}</p><h2>Proofs</h2>${list}${link?`<a class="file" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open proof link</a>`:""}${list||link?"":'<p class="note">No proof files available.</p>'}`}
  catch(e){out.innerHTML='<p class="note">Could not load this report. Check your connection and refresh.</p>'}}
 load();
