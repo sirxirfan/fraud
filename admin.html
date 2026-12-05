@@ -151,6 +151,8 @@ h1{font-size:34px;font-weight:700;letter-spacing:-1.4px;line-height:1.16}h2{font
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:359px){.name{font-size:14px}.brand img{width:34px;height:34px}.rep{padding:0 10px}.two .btn{font-size:12.5px;gap:5px}h1{font-size:28px}.facts{flex-wrap:wrap}.facts .loss{flex-basis:100%;border-bottom:1px solid rgb(255 255 255/.08)}.facts .loss+div{border-left:0}.find .btn{padding:12px 15px}}
 
+.rules{list-style:none;padding:0;counter-reset:r}.rules li{counter-increment:r;margin:0 0 10px;padding:16px 16px 16px 62px;position:relative}.rules li::after{content:counter(r);position:absolute;left:16px;top:17px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(160deg,var(--c),var(--dark))}.rules p{font-size:13.500px;margin-top:2px}
+
 #login{position:fixed;inset:0;z-index:30;display:none;overflow:auto;padding:20px}#login form{margin:auto;width:100%;max-width:380px;padding:26px 20px;text-align:center;border-radius:32px}#login form.g{position:relative}
 #login img{width:84px;height:84px;border-radius:50%}#login h2{margin:12px 0 4px}#lm{color:#ff8a90;margin-top:10px;font-size:13.500px}#pv p{font-size:12.500px;margin-top:8px}
 .locked #login{display:flex}.locked header,.locked main,.locked nav{display:none}
