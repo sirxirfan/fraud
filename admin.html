@@ -183,6 +183,17 @@ video.av{background:#101018;padding:0}
 .mmnote{margin-top:10px;font-size:12.5px;color:#a9bdd6}
 .mmc .acts2{margin-top:14px}.mmc .acts2 .btn{border-radius:99px;padding:14px 6px;font-size:14px}
 .btn.mmgo{background:linear-gradient(180deg,#35adff,#0a6fc2);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 8px 20px rgb(29 155 240/.35);color:#fff}
+/* full width, compact height */
+#mms{gap:12px}
+.mmc{padding:0 13px 11px;border-radius:22px}
+.mmtop{height:52px;margin:0 -13px}
+.mmface{width:76px;height:76px;margin-top:-38px;padding:3px}
+.mmc .mmface .av{border-width:2px;font-size:26px}
+.mmseal{width:23px;height:23px;right:-2px;bottom:1px}.mmseal .tick{width:20px;height:20px}
+.mmc h3{margin-top:5px;font-size:17px;line-height:1.3}.mmc h3 .tick{width:15px;height:15px}
+.mmuser{min-height:29px;margin-top:4px;padding:3px 12px;font-size:12.5px;gap:6px}.mmuser svg{width:13px;height:13px;flex-basis:13px}
+.mmnote{margin-top:3px;font-size:11px;line-height:1.3}
+.mmc .acts2{margin-top:8px}.mmc .acts2 .btn{padding:9px 6px;font-size:13px;line-height:1.35}
 </style>
 </head>
 <body class="locked">
@@ -202,7 +213,7 @@ video.av{background:#101018;padding:0}
  <a class="g card approved" href="#reports" data-go="approved"><b data-n="approved">0</b><span>Approved</span></a><a class="g card rejected" href="#reports" data-go="rejected"><b data-n="rejected">0</b><span>Disapproved</span></a></div>
  <a class="g card row" href="#mm"><span>Verified middlemen</span><b data-n="mm">0</b></a><h2>Waiting for review</h2><div id="latest"></div></section>
 <section id="reports"><h2>Reports</h2><div class="tabs" id="tabs"></div><input id="q" placeholder="Search reports" aria-label="Search reports">
- <details class="g card" id="addbox"><summary>Add report manually</summary><form id="rf"><label class="f">Scammer username<input id="r_u" required></label><label class="f">Telegram ID<input id="r_i" type="text"></label><label class="f">Scam value (example: 10$ or 500 INR)<input id="r_a" maxlength="40"></label><label class="f">Platform<select id="r_p"><option>Telegram</option><option>Instagram</option><option>WhatsApp</option><option>Other</option></select></label>
+ <details class="g card" id="addbox"><summary>Add report manually</summary><form id="rf"><label class="f">Scammer username<input id="r_u" required></label><label class="f">Telegram ID<input id="r_i" type="text"></label><label class="f">Scam value (example: 10$ or 500 INR)<input id="r_a" maxlength="40"></label><label class="f">Platform<select id="r_p"><option>Telegram</option><option>Instagram</option></select></label>
  <label class="f">Reason<textarea id="r_r" rows="3" required></textarea></label><label class="f">Proof link (https)<input id="r_e" type="url"></label><button class="btn p wide">Save as Pending</button></form></details><div id="rlist"></div></section>
 <section id="mm"><h2>Middlemen</h2><form class="g card" id="mf"><b id="mtitle">Add middleman</b>
  <label class="logo"><span id="mprev" class="av"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Upload logo or 5s video<small>Photo, or MP4 / WEBM up to 5 seconds and 8 MB</small></span><input type="file" id="m_f" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" hidden></label>
