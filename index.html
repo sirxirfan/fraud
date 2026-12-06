@@ -337,7 +337,7 @@ const mmCard=m=>{const u=String(m.username||""),pic=!safeVid(m.logo_url)&&safeIm
  <h3>${tickName(String(m.name||u))}</h3><button type="button" class="mmuser" data-copy="${esc(u)}" aria-label="Copy username ${esc(u)}"><span>${esc(u)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
  <p class="mmnote">Verified middleman${date?" since "+date:""}</p>
  <div class="acts2">${ext(m.contact_url,"Contact","mmgo")}${ext(m.vouch_url,"See Vouches","ghost")}</div></article>`};
-let plat="All";const PLATS=["All","Telegram","Instagram","WhatsApp","Other"];
+let plat="All";const PLATS=["All","Telegram","Instagram"];
 function render(){const q=$("#q").value.trim().toLowerCase().replace(/^@/,""),f=reports.filter(d=>(plat=="All"||d.platform==plat)&&[d.username,d.tg_id,d.platform].join(" ").toLowerCase().includes(q));
  $("#chips").innerHTML=PLATS.map(p=>`<button type="button" data-pl="${p}" aria-pressed="${p==plat}">${p}</button>`).join("");
  $("#count").textContent=f.length+(f.length==1?" report":" reports");
@@ -355,7 +355,7 @@ let sig="";
 async function load(){try{const [c,r,m]=await Promise.all([db.settings(),db.list("reports"),db.list("middlemen")]);
  const ok=r.filter(x=>x.status=="approved"),now=JSON.stringify([c,ok,m]);if(now==sig)return;sig=now;
  if(seen){const n=ok.filter(x=>!seen.has(x.id)).length;if(n&&store.get("ntf")=="1")notify(n+" new report(s) published")}seen=new Set(ok.map(x=>x.id));
- CONF=c;reports=ok;mms=m;applyLook();content();render()}catch(e){toast("Could not load data. Check your connection.")}}
+ CONF=c;reports=ok.filter(r=>/^(telegram|instagram)$/i.test(r.platform||""));mms=m;applyLook();content();render()}catch(e){toast("Could not load data. Check your connection.")}}
 $("#q").oninput=()=>{page=1;render()};
 $("#mms").onclick=async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast("Username copied")}catch(x){toast(b.dataset.copy)}};
 $("#chips").onclick=e=>{const p=e.target.dataset.pl;if(p){plat=p;page=1;render()}};
