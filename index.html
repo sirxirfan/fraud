@@ -152,6 +152,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 
 .rules{list-style:none;padding:0;counter-reset:r}.rules li{counter-increment:r;margin:0 0 10px;padding:16px 16px 16px 62px;position:relative}.rules li::after{content:counter(r);position:absolute;left:16px;top:17px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(160deg,var(--c),var(--dark))}.rules p{font-size:13.500px;margin-top:2px}
 footer{text-shadow:0 1px 3px #000,0 0 10px #000}footer p,footer small{color:#e4e4ea}footer a{color:#fff;text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:3px}
+
+header{position:absolute}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--mute);margin-top:3px}
+video.av{background:#101018;padding:0}
+#mms{display:grid;gap:16px}#mms .empty{margin:0}
+@media(min-width:700px){#mms{grid-template-columns:1fr 1fr}#mms .empty{grid-column:1/-1}}
+.mmc{--v:#1d9bf0;position:relative;overflow:hidden;text-align:center;padding:0 16px 16px;border-radius:30px;background:linear-gradient(180deg,rgb(20 30 48/.92),rgb(10 12 20/.94));border:1px solid rgb(120 190 255/.22);box-shadow:inset 0 1px 0 rgb(255 255 255/.12),0 18px 40px rgb(0 0 0/.35)}
+.mmtop{height:96px;margin:0 -16px;position:relative;overflow:hidden;background:repeating-radial-gradient(circle at 50% 120%,transparent 0 17px,rgb(140 205 255/.13) 17px 18px),radial-gradient(90% 130% at 50% 120%,rgb(29 155 240/.75),rgb(29 155 240/.12) 70%)}
+.mmblur{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) saturate(160%);opacity:.65}
+.mmface{width:128px;height:128px;margin:-64px auto 0;position:relative;padding:4px;border-radius:50%;background:conic-gradient(from 210deg,#1d9bf0,#9fe0ff,#1d9bf0 45%,#0b4f86,#1d9bf0)}
+.mmc .mmface .av{display:grid;width:100%;height:100%;border-radius:50%;border:4px solid #0f1522;box-shadow:none;object-fit:cover;font:700 42px Sora,system-ui,sans-serif;background:linear-gradient(160deg,#2aa6f7,#0b4a80);cursor:pointer}
+.mmc .mmface img.av,.mmc .mmface video.av{display:block;background:#0f1522}
+.mmseal{position:absolute;right:2px;bottom:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0f1522}.mmseal .tick{width:30px;height:30px;margin:0}
+.mmc h3{margin:12px 0 0;font:600 20px/1.3 Sora,system-ui,sans-serif;letter-spacing:-.4px;overflow-wrap:anywhere}.mmc h3 .tick{width:19px;height:19px}
+.mmuser{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:40px;margin-top:8px;padding:8px 14px;border-radius:99px;border:1px solid rgb(255 255 255/.16);background:rgb(255 255 255/.07);color:#fff;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.mmuser span{overflow-wrap:anywhere;min-width:0}.mmuser svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:#9fd4ff;stroke-width:2;stroke-linejoin:round}
+.mmnote{margin-top:10px;font-size:12.5px;color:#a9bdd6}
+.mmc .acts2{margin-top:14px}.mmc .acts2 .btn{border-radius:99px;padding:14px 6px;font-size:14px}
+.btn.mmgo{background:linear-gradient(180deg,#35adff,#0a6fc2);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 8px 20px rgb(29 155 240/.35);color:#fff}
 </style>
 </head>
 <body class="intro-open">
@@ -238,7 +257,7 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let paint=()=>{};
 function applyLook(){const hex=/^#[0-9a-f]{6}$/i.test(CONF.theme)?CONF.theme:DEF.theme,n=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),r=document.documentElement.style;
  col=n.map(v=>v/255);r.setProperty("--rgb",n.join(" "));r.setProperty("--dark",`rgb(${n.map(v=>Math.round(v*.6)).join(",")})`);
- speed=+CONF.speed||1;bgOn=!!CONF.liquid;document.body.classList.toggle("nobg",!bgOn);document.body.classList.toggle("calm",calm);paint()}
+ speed=+CONF.speed||1;bgOn=!!CONF.liquid;document.body.classList.toggle("nobg",!bgOn);document.body.classList.toggle("calm",calm);$$("video.av").forEach(v=>calm?v.pause():v._on&&!still&&playVideo(v));paint()}
 function menu(o){document.body.classList.toggle("menu-open",o);$("#open").setAttribute("aria-expanded",o);$("#drawer").inert=!o}
 function jiggle(el){el.classList.remove("jig");void el.offsetWidth;el.classList.add("jig")}
 const io="IntersectionObserver" in window?new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})):null;
@@ -252,7 +271,15 @@ function router(pages,tabs){function route(){const k=location.hash.slice(1),h=pa
  addEventListener("hashchange",route);addEventListener("load",()=>setTimeout(()=>scrollTo(0,0),60));route()}
 const icon=h=>$(`nav a[href="#${h}"] svg`).outerHTML;
 const empty=(i,a,b)=>`<div class="g card empty">${i}<b>${esc(a)}</b><p>${esc(b)}</p></div>`;
-const avatar=m=>safeImg(m.logo_url)?`<img class="av" src="${esc(safeImg(m.logo_url))}" alt="">`:`<span class="av">${esc((m.name||m.username||"M").replace("@","").slice(0,1).toUpperCase())}</span>`;
+const safeVid=u=>/^https:\/\/[^\s"'<>]+\.(mp4|webm)$/i.test(u||"")||/^data:video\/(mp4|webm);base64,[A-Za-z0-9+/=]+$/.test(u||"")?u:"";
+const vidTag=(u,id)=>`<video class="av"${id?` id="${id}"`:""} src="${esc(u)}${u.startsWith("data:")?"":"#t=0.001"}" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Logo video"></video>`;
+const avatar=m=>safeVid(m.logo_url)?vidTag(m.logo_url):safeImg(m.logo_url)?`<img class="av" src="${esc(safeImg(m.logo_url))}" alt="">`:`<span class="av">${esc((m.name||m.username||"M").replace("@","").slice(0,1).toUpperCase())}</span>`;
+/* videos play muted only while on screen; they stay still if motion is turned off */
+function playVideo(v){v.muted=true;const p=v.play();p&&p.catch(()=>{})}
+const seeVideo="IntersectionObserver" in window?new IntersectionObserver(l=>l.forEach(e=>{const v=e.target;v._on=e.isIntersecting;v._on&&!still&&!calm?playVideo(v):v.pause()})):null;
+function watchVideos(){$$("video.av:not([data-w])").forEach(v=>{v.dataset.w=1;v.muted=true;seeVideo?seeVideo.observe(v):playVideo(v)})}
+new MutationObserver(watchVideos).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener("click",e=>{const v=e.target.closest(".mmc video");if(v)v.paused?playVideo(v):v.pause()});
 const ext=(u,label,cls)=>safeUrl(u)?`<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`:"";
 const profileUrl=d=>{const u=String(d.username||"").trim().replace(/^@/,""),ok=/^[A-Za-z0-9_.]{3,32}$/.test(u)&&String(d.username).trim().startsWith("@");
  if(d.platform=="Instagram"&&ok)return"https://instagram.com/"+u;if(d.platform=="Telegram"&&ok)return"https://t.me/"+u;return /^\d{4,20}$/.test(d.tg_id||"")?"tg://user?id="+d.tg_id:""};
@@ -291,7 +318,12 @@ addEventListener("resize",size);size();requestAnimationFrame(loop);
 addEventListener("resize",size);size();requestAnimationFrame(loop);
 let reports=[],mms=[],page=1,seen=null;
 const card=d=>scard(d);
-const mmCard=m=>`<div class="g card mmc"><div class="who">${avatar(m)}<div><b>${esc(m.name||m.username)}${TICK}</b><small>${esc(m.username)}</small></div></div><div class="acts2">${ext(m.contact_url,"Contact","p")}${ext(m.vouch_url,"Vouches","g")}</div></div>`;
+const mmCard=m=>{const u=String(m.username||""),pic=!safeVid(m.logo_url)&&safeImg(m.logo_url),date=when(m.created_at);
+ return`<article class="mmc"><div class="mmtop">${pic?`<img class="mmblur" src="${esc(pic)}" alt="">`:""}</div>
+ <div class="mmface">${avatar(m)}<span class="mmseal">${TICK}</span></div>
+ <h3>${esc(m.name||u)}${TICK}</h3><button type="button" class="mmuser" data-copy="${esc(u)}" aria-label="Copy username ${esc(u)}"><span>${esc(u)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/></svg></button>
+ <p class="mmnote">Verified middleman${date?" since "+date:""}</p>
+ <div class="acts2">${ext(m.contact_url,"Contact","mmgo")}${ext(m.vouch_url,"See Vouches","ghost")}</div></article>`};
 let plat="All";const PLATS=["All","Telegram","Instagram","WhatsApp","Other"];
 function render(){const q=$("#q").value.trim().toLowerCase().replace(/^@/,""),f=reports.filter(d=>(plat=="All"||d.platform==plat)&&[d.username,d.tg_id,d.platform].join(" ").toLowerCase().includes(q));
  $("#chips").innerHTML=PLATS.map(p=>`<button type="button" data-pl="${p}" aria-pressed="${p==plat}">${p}</button>`).join("");
@@ -299,7 +331,7 @@ function render(){const q=$("#q").value.trim().toLowerCase().replace(/^@/,""),f=
  const per=+CONF.per||5,max=Math.max(1,Math.ceil(f.length/per));page=Math.min(page,max);
  $("#items").innerHTML=f.slice((page-1)*per,page*per).map(card).join("")||empty(icon("list"),q||plat!="All"?"No matching reports":"No reports yet","An empty result does not guarantee that a person is safe.");
  $("#pager").innerHTML=max<2?"":Array.from({length:max},(_,i)=>`<button class="btn ${page==i+1?"p":"g"}" data-p="${i+1}">${i+1}</button>`).join("");
- $("#mms").innerHTML=mms.map(mmCard).join("")||empty(icon("mm"),"No verified middlemen yet","Verified profiles will appear here once the admin adds them.");
+ const mh=mms.map(mmCard).join("")||empty(icon("mm"),"No verified middlemen yet","Verified profiles will appear here once the admin adds them.");if($("#mms")._h!==mh){$("#mms").innerHTML=mh;$("#mms")._h=mh}
  $("#n1").textContent=new Set(reports.map(r=>String(r.tg_id||r.username).toLowerCase())).size;$("#n2").textContent=new Set(reports.map(r=>r.platform)).size;$("#n3").textContent=reports.length}
 function content(){$("#t1").textContent=CONF.title;$("#t2").textContent=CONF.highlight;$("#t3").textContent=CONF.title2;$("#sub").textContent=CONF.subtitle;
  $("#notice").hidden=!CONF.notice;$("#notice").textContent=CONF.notice;
@@ -312,6 +344,7 @@ async function load(){try{const [c,r,m]=await Promise.all([db.settings(),db.list
  if(seen){const n=ok.filter(x=>!seen.has(x.id)).length;if(n&&store.get("ntf")=="1")notify(n+" new report(s) published")}seen=new Set(ok.map(x=>x.id));
  CONF=c;reports=ok;mms=m;applyLook();content();render()}catch(e){toast("Could not load data. Check your connection.")}}
 $("#q").oninput=()=>{page=1;render()};
+$("#mms").onclick=async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast("Username copied")}catch(x){toast(b.dataset.copy)}};
 $("#chips").onclick=e=>{const p=e.target.dataset.pl;if(p){plat=p;page=1;render()}};
 $("#hs").onsubmit=e=>{e.preventDefault();$("#q").value=$("#hq").value.trim();plat="All";page=1;render();$("#hq").blur();location.hash="list"};$("#pager").onclick=e=>{const p=e.target.dataset.p;if(p){page=+p;render();scrollTo(0,0)}};
 $("#go").onclick=()=>{$("#intro").remove();document.body.classList.remove("intro-open");scrollTo(0,0);paint()};
