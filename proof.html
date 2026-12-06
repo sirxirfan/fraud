@@ -51,7 +51,7 @@ const db={
  async list(t){if(!LIVE)return(local.read()[t]||[]).slice().sort((a,b)=>b.id-a.id);
   let all=[];for(let from=0;;from+=1000){const p=await api(`/rest/v1/fb_${t}?select=*&order=id.desc&limit=1000&offset=${from}`);all=all.concat(p);if(p.length<1000)return all}},
  async add(t,row){if(!LIVE){const d=local.read();(d[t]=d[t]||[]).push({status:"pending",...row,id:Date.now(),created_at:new Date().toISOString()});return local.write(d)}
-  await api("/rest/v1/fb_"+t,{method:"POST",body:row,headers:{Prefer:"return=minimal"}})},
+  const r=await api("/rest/v1/fb_"+t,{method:"POST",body:row,headers:{Prefer:"return=representation"}});return r&&r[0]},
  async edit(t,id,row){if(!LIVE){const d=local.read();d[t]=(d[t]||[]).map(x=>x.id==id?{...x,...row}:x);return local.write(d)}
   const r=await api(`/rest/v1/fb_${t}?id=eq.${+id}`,{method:"PATCH",body:row,headers:{Prefer:"return=representation"}});if(!r.length)throw new Error("Not allowed or not found")},
  async remove(t,id){if(!LIVE){const d=local.read();d[t]=(d[t]||[]).filter(x=>x.id!=id);return local.write(d)}
@@ -99,11 +99,12 @@ const ext=(u,label,cls)=>safeUrl(u)?`<a class="btn ${cls}" href="${esc(u)}" targ
 const profileUrl=d=>{const u=String(d.username||"").trim().replace(/^@/,""),ok=/^[A-Za-z0-9_.]{3,32}$/.test(u)&&String(d.username).trim().startsWith("@");
  if(d.platform=="Instagram"&&ok)return"https://instagram.com/"+u;if(d.platform=="Telegram"&&ok)return"https://t.me/"+u;return /^\d{4,20}$/.test(d.tg_id||"")?"tg://user?id="+d.tg_id:""};
 const when=v=>{const d=new Date(v);return v&&!isNaN(d)?d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):""};
+const realUrl=d=>{const n=String(d.real_username||"").replace(/^@/,"");if(/^[A-Za-z0-9_]{4,32}$/.test(n)&&!/^\d+$/.test(n))return"https://t.me/"+n;const id=d.real_tg_id||(/^\d{4,20}$/.test(n)?n:"");return/^\d{4,20}$/.test(id)?"tg://user?id="+id:""};
 const scard=d=>{const p=profileUrl(d),n=String(d.username||""),date=when(d.created_at);
  return`<article class="sc"><div class="schead"><span class="scav">${esc(n.replace("@","").slice(0,1).toUpperCase())}</span><div class="scid"><b>${esc(n)}</b><small>UID ${esc(d.tg_id||"not available")}</small></div><span class="flag">${d.kind=="imposter"?"Imposter":"Scammer"}</span></div>
  <dl class="facts">${d.kind=="imposter"?`<div class="loss"><dt>Real account</dt><dd>${esc(d.real_username||"Not given")}${d.real_tg_id&&d.real_tg_id!=d.real_username?` (${esc(d.real_tg_id)})`:""}</dd></div>`:`<div class="loss"><dt>Scam value</dt><dd>${esc(d.amount||"Not given")}</dd></div>`}<div><dt>Platform</dt><dd>${esc(d.platform||"Other")}</dd></div>${date?`<div><dt>Reported</dt><dd>${date}</dd></div>`:""}</dl>
  ${d.reason&&d.kind!="imposter"?`<p class="why">${esc(d.reason)}</p>`:""}
- <div class="acts2">${p?`<a class="btn ghost" href="${esc(p)}"${p.startsWith("https")?' target="_blank" rel="noopener noreferrer"':""}>View Profile</a>`:`<button class="btn ghost" disabled>No Profile</button>`}${d.kind=="imposter"?"":`<a class="btn p" href="proof.html?id=${+d.id}">View Proofs</a>`}</div></article>`};
+ <div class="acts2">${d.kind=="imposter"?`${p?`<a class="btn ghost" href="${esc(p)}"${p.startsWith("https")?' target="_blank" rel="noopener noreferrer"':""}>Imposter Profile</a>`:`<button class="btn ghost" disabled>No Profile</button>`}${(r=>r?`<a class="btn p" href="${esc(r)}"${r.startsWith("https")?' target="_blank" rel="noopener noreferrer"':""}>Real Profile</a>`:`<button class="btn ghost" disabled>No Real Profile</button>`)(realUrl(d))}`:`${p?`<a class="btn ghost" href="${esc(p)}"${p.startsWith("https")?' target="_blank" rel="noopener noreferrer"':""}>View Profile</a>`:`<button class="btn ghost" disabled>No Profile</button>`}<a class="btn p" href="proof.html?id=${+d.id}">View Proofs</a>`}</div></article>`};
 const TICK='<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Verified middleman"><path fill="#1d9bf0" d="M12 1.500l2.600 2 3.300-.100 1 3.100 2.700 1.900-1.100 3.100 1.100 3.100-2.700 1.900-1 3.100-3.300-.100-2.600 2-2.600-2-3.300.100-1-3.100-2.700-1.900 1.100-3.100L2.400 8.400l2.700-1.900 1-3.100 3.300.100z"/><path fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="M7.800 12.200l2.800 2.800 5.600-5.800"/></svg>';
 
 const out=$("#out");
