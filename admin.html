@@ -164,6 +164,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,su
 .logo{display:flex;align-items:center;gap:14px;margin-top:14px;cursor:pointer;font-weight:600}.logo .av{width:64px;height:64px;flex-basis:64px;border-radius:20px}
 input[type=color]{width:60px;height:38px;padding:0!important;border:0!important;background:none!important}
 .badge.pending,.badge.approved,.badge.rejected{background:rgb(0 0 0/.25)}
+
+header{position:absolute}
+.logo small{display:block;font-weight:500;font-size:12px;color:var(--mute);margin-top:3px}
+video.av{background:#101018;padding:0}
+#mms{display:grid;gap:16px}#mms .empty{margin:0}
+@media(min-width:700px){#mms{grid-template-columns:1fr 1fr}#mms .empty{grid-column:1/-1}}
+.mmc{--v:#1d9bf0;position:relative;overflow:hidden;text-align:center;padding:0 16px 16px;border-radius:30px;background:linear-gradient(180deg,rgb(20 30 48/.92),rgb(10 12 20/.94));border:1px solid rgb(120 190 255/.22);box-shadow:inset 0 1px 0 rgb(255 255 255/.12),0 18px 40px rgb(0 0 0/.35)}
+.mmtop{height:96px;margin:0 -16px;position:relative;overflow:hidden;background:repeating-radial-gradient(circle at 50% 120%,transparent 0 17px,rgb(140 205 255/.13) 17px 18px),radial-gradient(90% 130% at 50% 120%,rgb(29 155 240/.75),rgb(29 155 240/.12) 70%)}
+.mmblur{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(22px) saturate(160%);opacity:.65}
+.mmface{width:128px;height:128px;margin:-64px auto 0;position:relative;padding:4px;border-radius:50%;background:conic-gradient(from 210deg,#1d9bf0,#9fe0ff,#1d9bf0 45%,#0b4f86,#1d9bf0)}
+.mmc .mmface .av{display:grid;width:100%;height:100%;border-radius:50%;border:4px solid #0f1522;box-shadow:none;object-fit:cover;font:700 42px Sora,system-ui,sans-serif;background:linear-gradient(160deg,#2aa6f7,#0b4a80);cursor:pointer}
+.mmc .mmface img.av,.mmc .mmface video.av{display:block;background:#0f1522}
+.mmseal{position:absolute;right:2px;bottom:6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#0f1522}.mmseal .tick{width:30px;height:30px;margin:0}
+.mmc h3{margin:12px 0 0;font:600 20px/1.3 Sora,system-ui,sans-serif;letter-spacing:-.4px;overflow-wrap:anywhere}.mmc h3 .tick{width:19px;height:19px}
+.mmuser{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-height:40px;margin-top:8px;padding:8px 14px;border-radius:99px;border:1px solid rgb(255 255 255/.16);background:rgb(255 255 255/.07);color:#fff;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
+.mmuser span{overflow-wrap:anywhere;min-width:0}.mmuser svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:#9fd4ff;stroke-width:2;stroke-linejoin:round}
+.mmnote{margin-top:10px;font-size:12.5px;color:#a9bdd6}
+.mmc .acts2{margin-top:14px}.mmc .acts2 .btn{border-radius:99px;padding:14px 6px;font-size:14px}
+.btn.mmgo{background:linear-gradient(180deg,#35adff,#0a6fc2);box-shadow:inset 0 1px 0 rgb(255 255 255/.4),0 8px 20px rgb(29 155 240/.35);color:#fff}
 </style>
 </head>
 <body class="locked">
@@ -186,7 +205,7 @@ input[type=color]{width:60px;height:38px;padding:0!important;border:0!important;
  <details class="g card" id="addbox"><summary>Add report manually</summary><form id="rf"><label class="f">Scammer username<input id="r_u" required></label><label class="f">Telegram ID<input id="r_i" type="text"></label><label class="f">Scam value (example: 10$ or 500 INR)<input id="r_a" maxlength="40"></label><label class="f">Platform<select id="r_p"><option>Telegram</option><option>Instagram</option><option>WhatsApp</option><option>Other</option></select></label>
  <label class="f">Reason<textarea id="r_r" rows="3" required></textarea></label><label class="f">Proof link (https)<input id="r_e" type="url"></label><button class="btn p wide">Save as Pending</button></form></details><div id="rlist"></div></section>
 <section id="mm"><h2>Middlemen</h2><form class="g card" id="mf"><b id="mtitle">Add middleman</b>
- <label class="logo"><span id="mprev" class="av"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Upload logo</span><input type="file" id="m_f" accept="image/png,image/jpeg,image/webp" hidden></label>
+ <label class="logo"><span id="mprev" class="av"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Upload logo or 5s video<small>Photo, or MP4 / WEBM up to 5 seconds and 8 MB</small></span><input type="file" id="m_f" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" hidden></label>
  <label class="f">Name<input id="m_n" required></label><label class="f">Username<input id="m_u" required placeholder="@username"></label><label class="f">Contact link (https)<input id="m_c" type="url"></label><label class="f">Vouches link (https)<input id="m_v" type="url"></label>
  <button class="btn p wide" id="msave">Add</button><button type="button" class="btn g wide" id="mcancel" hidden>Cancel</button></form><div id="mlist"></div></section>
 <section id="settings"><h2>Settings</h2><label class="g card row rv"><span>Notifications on</span><input type="checkbox" class="tg" id="ntf"></label><label class="g card row rv"><span>Alert sound</span><input type="checkbox" class="tg" id="snd"></label>
@@ -245,7 +264,7 @@ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let paint=()=>{};
 function applyLook(){const hex=/^#[0-9a-f]{6}$/i.test(CONF.theme)?CONF.theme:DEF.theme,n=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),r=document.documentElement.style;
  col=n.map(v=>v/255);r.setProperty("--rgb",n.join(" "));r.setProperty("--dark",`rgb(${n.map(v=>Math.round(v*.6)).join(",")})`);
- speed=+CONF.speed||1;bgOn=!!CONF.liquid;document.body.classList.toggle("nobg",!bgOn);document.body.classList.toggle("calm",calm);paint()}
+ speed=+CONF.speed||1;bgOn=!!CONF.liquid;document.body.classList.toggle("nobg",!bgOn);document.body.classList.toggle("calm",calm);$$("video.av").forEach(v=>calm?v.pause():v._on&&!still&&playVideo(v));paint()}
 function menu(o){document.body.classList.toggle("menu-open",o);$("#open").setAttribute("aria-expanded",o);$("#drawer").inert=!o}
 function jiggle(el){el.classList.remove("jig");void el.offsetWidth;el.classList.add("jig")}
 const io="IntersectionObserver" in window?new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})):null;
@@ -259,7 +278,15 @@ function router(pages,tabs){function route(){const k=location.hash.slice(1),h=pa
  addEventListener("hashchange",route);route()}
 const icon=h=>$(`nav a[href="#${h}"] svg`).outerHTML;
 const empty=(i,a,b)=>`<div class="g card empty">${i}<b>${esc(a)}</b><p>${esc(b)}</p></div>`;
-const avatar=m=>safeImg(m.logo_url)?`<img class="av" src="${esc(safeImg(m.logo_url))}" alt="">`:`<span class="av">${esc((m.name||m.username||"M").replace("@","").slice(0,1).toUpperCase())}</span>`;
+const safeVid=u=>/^https:\/\/[^\s"'<>]+\.(mp4|webm)$/i.test(u||"")||/^data:video\/(mp4|webm);base64,[A-Za-z0-9+/=]+$/.test(u||"")?u:"";
+const vidTag=(u,id)=>`<video class="av"${id?` id="${id}"`:""} src="${esc(u)}${u.startsWith("data:")?"":"#t=0.001"}" muted loop playsinline preload="metadata" disablepictureinpicture aria-label="Logo video"></video>`;
+const avatar=m=>safeVid(m.logo_url)?vidTag(m.logo_url):safeImg(m.logo_url)?`<img class="av" src="${esc(safeImg(m.logo_url))}" alt="">`:`<span class="av">${esc((m.name||m.username||"M").replace("@","").slice(0,1).toUpperCase())}</span>`;
+/* videos play muted only while on screen; they stay still if motion is turned off */
+function playVideo(v){v.muted=true;const p=v.play();p&&p.catch(()=>{})}
+const seeVideo="IntersectionObserver" in window?new IntersectionObserver(l=>l.forEach(e=>{const v=e.target;v._on=e.isIntersecting;v._on&&!still&&!calm?playVideo(v):v.pause()})):null;
+function watchVideos(){$$("video.av:not([data-w])").forEach(v=>{v.dataset.w=1;v.muted=true;seeVideo?seeVideo.observe(v):playVideo(v)})}
+new MutationObserver(watchVideos).observe(document.documentElement,{childList:true,subtree:true});
+addEventListener("click",e=>{const v=e.target.closest(".mmc video");if(v)v.paused?playVideo(v):v.pause()});
 const ext=(u,label,cls)=>safeUrl(u)?`<a class="btn ${cls}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${label}</a>`:"";
 const profileUrl=d=>{const u=String(d.username||"").trim().replace(/^@/,""),ok=/^[A-Za-z0-9_.]{3,32}$/.test(u)&&String(d.username).trim().startsWith("@");
  if(d.platform=="Instagram"&&ok)return"https://instagram.com/"+u;if(d.platform=="Telegram"&&ok)return"https://t.me/"+u;return /^\d{4,20}$/.test(d.tg_id||"")?"tg://user?id="+d.tg_id:""};
@@ -328,7 +355,16 @@ $("#rf").onsubmit=async e=>{e.preventDefault();if(await act(()=>db.add("reports"
 function resetMM(){editing=null;logo="";$("#mf").reset();$("#mprev").outerHTML=`<span id="mprev" class="av">+</span>`;$("#mtitle").textContent="Add middleman";$("#msave").textContent="Add";$("#mcancel").hidden=true}
 $("#mcancel").onclick=resetMM;
 let file=null;
-$("#m_f").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const img=new Image();img.src=URL.createObjectURL(f);await img.decode();const c=document.createElement("canvas");c.width=c.height=256;const s=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(img.src);
+async function pickVideo(f){if(f.size>8*1048576)throw new Error("Video is larger than 8 MB");
+ const v=document.createElement("video"),src=URL.createObjectURL(f);v.preload="metadata";v.muted=true;
+ await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error("This video cannot be played. Use an MP4 (H.264) file"));v.src=src});
+ const length=v.duration,w=v.videoWidth;URL.revokeObjectURL(src);
+ if(!w)throw new Error("This video cannot be played. Use an MP4 (H.264) file");
+ if(!(length<=5.5))throw new Error("Video must be 5 seconds or shorter");
+ file=new Blob([f],{type:f.type=="video/webm"?"video/webm":"video/mp4"});
+ logo=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(file)});
+ $("#mprev").outerHTML=vidTag(logo,"mprev")}
+$("#m_f").onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.type.startsWith("video/")){try{await pickVideo(f)}catch(x){toast(x.message);e.target.value=""}return}try{const img=new Image();img.src=URL.createObjectURL(f);await img.decode();const c=document.createElement("canvas");c.width=c.height=256;const s=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,256,256);URL.revokeObjectURL(img.src);
  logo=c.toDataURL("image/webp",.85);file=await new Promise(r=>c.toBlob(r,"image/webp",.85));$("#mprev").outerHTML=`<img id="mprev" class="av" src="${logo}" alt="">`}catch(x){toast("Could not read this image")}};
 async function upload(){if(!LIVE||!logo.startsWith("data:"))return logo||null;const name=Date.now()+"."+file.type.split("/")[1];
  await api("/storage/v1/object/fb-logos/"+name,{method:"POST",body:file,headers:{"Content-Type":file.type}});return URL_+"/storage/v1/object/public/fb-logos/"+name}
