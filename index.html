@@ -150,6 +150,21 @@ h1{font-size:34px;font-weight:700;letter-spacing:-1.4px;line-height:1.16}h2{font
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
 @media(max-width:359px){.name{font-size:14px}.brand img{width:34px;height:34px}.rep{padding:0 10px}.two .btn{font-size:12.5px;gap:5px}h1{font-size:28px}.facts{flex-wrap:wrap}.facts .loss{flex-basis:100%;border-bottom:1px solid rgb(255 255 255/.08)}.facts .loss+div{border-left:0}.find .btn{padding:12px 15px}}
 
+/* clear glass nav + extra polish */
+nav.g{background:linear-gradient(155deg,rgb(255 255 255/.07),rgb(255 255 255/.015) 50%,rgb(255 255 255/.05))!important;backdrop-filter:blur(26px) saturate(210%)!important;-webkit-backdrop-filter:blur(26px) saturate(210%)!important;box-shadow:inset 0 1px 1px rgb(255 255 255/.28),0 10px 34px rgb(0 0 0/.28)!important}
+nav a.on{filter:drop-shadow(0 0 8px rgb(var(--rgb)/.9))}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.find.g::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.6px;pointer-events:none;background:conic-gradient(from var(--ang),transparent 0 62%,rgb(var(--rgb)/.95) 80%,#fff 88%,transparent 96%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.btn.p{overflow:hidden}.btn.p::after{content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.38),transparent);transform:skewX(-18deg);animation:sheen 4.2s ease-in-out infinite;pointer-events:none}
+@keyframes sheen{0%,55%{left:-60%}100%{left:140%}}
+.strip b,.stats b{text-shadow:0 0 20px rgb(var(--rgb)/.65)}
+.hero h1{text-shadow:0 6px 40px rgb(var(--rgb)/.35)}
+@media(hover:hover){main .card.g,main article.g,.two .btn.g{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}main .card.g:hover,main article.g:hover,.two .btn.g:hover{transform:translateY(-4px);box-shadow:0 16px 44px rgb(var(--rgb)/.28),inset 0 1px 1px rgb(255 255 255/.3)}}
+.fx .fxw{opacity:0;transform:translateY(18px) scale(.985)}.fx .fxw.in{opacity:1;transform:none;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+body.calm .find.g::after,body.calm .btn.p::after{animation:none}
+@media(prefers-reduced-motion:reduce){.find.g::after,.btn.p::after{animation:none}.fx .fxw{opacity:1;transform:none}}
+
 .brand img{width:44px;height:44px;border-radius:13px;object-fit:cover;box-shadow:0 0 0 1px rgb(255 255 255/.14)}
 .mvhead{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:16px;text-decoration:none;color:inherit}.mvhead img{width:64px;height:64px;border-radius:18px;object-fit:cover;flex:none}.mvhead b{display:block;font-size:22px;letter-spacing:-.3px}.mvhead b i{font-style:normal;color:#2bd96a}.mvhead small{display:block;margin-top:3px;color:var(--mute);font-size:13px}
 .rules{list-style:none;padding:0;counter-reset:r}.rules li{counter-increment:r;margin:0 0 10px;padding:16px 16px 16px 62px;position:relative}.rules li::after{content:counter(r);position:absolute;left:16px;top:17px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(160deg,var(--c),var(--dark))}.rules p{font-size:13.500px;margin-top:2px}
@@ -313,8 +328,9 @@ if(gl){const mk=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src
  float ball(vec2 p,vec2 o,float s){vec2 d=p-o;return s*s/(dot(d,d)+.002);}
  void main(){vec2 p=(gl_FragCoord.xy*2.-r)/r.x;float h=r.y/r.x;
  p+=.12*vec2(sin(p.y*2.3+t*.7),cos(p.x*2.7-t*.6));
- float f=ball(p,vec2(.7*sin(t*.31),h*.7*cos(t*.23)),.34)+ball(p,vec2(.8*cos(t*.27+2.),h*.6*sin(t*.37+1.)),.28)
- +ball(p,vec2(.6*sin(t*.43+4.),h*.8*sin(t*.19+3.)),.24)+ball(p,vec2(.9*cos(t*.21+5.),h*.5*cos(t*.29+2.)),.2)+ball(p,vec2(.4*sin(t*.5),-h*.75+.2*cos(t*.4)),.22);
+ float f=ball(p,vec2(1.0*sin(t*.31),h*.95*cos(t*.23)),.34)+ball(p,vec2(1.05*cos(t*.27+2.),h*.9*sin(t*.37+1.)),.28)
+ +ball(p,vec2(.95*sin(t*.43+4.),h*1.0*sin(t*.19+3.)),.24)+ball(p,vec2(1.05*cos(t*.21+5.),h*.9*cos(t*.29+2.)),.22)+ball(p,vec2(.9*sin(t*.5),-h*.85+.25*cos(t*.4)),.22)
+ +ball(p,vec2(-1.0*cos(t*.17+1.),h*.95*sin(t*.33+4.)),.2)+ball(p,vec2(1.0*sin(t*.25+3.),-h*.95*cos(t*.2+1.)),.2);
  float body=smoothstep(.55,1.5,f),rim=smoothstep(.75,1.,f)*(1.-smoothstep(1.,1.45,f)),glow=smoothstep(0.,1.,f);
  float w=.5+.5*sin(p.x*3.+p.y*2.+t*.5+sin(p.y*4.-t*.4));
  vec3 col=vec3(.018,.018,.028)+c*(glow*.13+body*(.16+.22*w)+rim*.38+.035*w*w*w);
@@ -371,6 +387,11 @@ $("#fs").value=store.get("fs")||"1";$("main").style.zoom=$("#fs").value;$("#fs")
 $("#share").onclick=async()=>{const u=location.href.split("#")[0];try{if(navigator.share)await navigator.share({title:"AvoidZone",url:u});else{await navigator.clipboard.writeText(u);toast("Link copied")}}catch(e){}};
 applyLook();content();render();router(["list","mm","report","rules","appeal","about","settings"],["home","list","mm","settings"]);load();
 setInterval(()=>{if(!document.hidden)load()},LIVE?45000:3000);addEventListener("storage",load);
+
+(()=>{try{if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;const mn=document.querySelector("main");if(!mn)return;document.documentElement.classList.add("fx");
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.06});
+const watch=()=>mn.querySelectorAll(".card.g:not(.fxw),article.g:not(.fxw)").forEach(c=>{c.classList.add("fxw");io.observe(c)});
+new MutationObserver(watch).observe(mn,{childList:true,subtree:true});watch();setTimeout(()=>document.querySelectorAll(".fxw:not(.in)").forEach(c=>{const r=c.getBoundingClientRect();if(r.top<innerHeight)c.classList.add("in")}),1200)}catch(e){}})();
 </script>
 </body>
 </html>
