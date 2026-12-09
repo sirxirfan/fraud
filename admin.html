@@ -371,7 +371,7 @@ async function load(){if(document.body.classList.contains("locked"))return;try{c
  $("#clock").textContent="Live | "+new Date().toLocaleTimeString("en-IN");
  const p=r.filter(x=>x.status=="pending").map(x=>x.id);if(pendingSeen){const n=p.filter(i=>!pendingSeen.has(i)&&!reports.some(x=>x.id==i)).length;if(n&&store.get("ntf")=="1")notify(n+" new report(s) waiting for review")}pendingSeen=new Set(p);
  const now=JSON.stringify([r,m]);if(now!=sig){sig=now;reports=r;mms=m;render()}}catch(e){toast(e.message)}}
-async function act(fn,ok,btn){if(btn)btn.disabled=true;try{await fn();toast(ok);await load();return true}catch(e){toast(e.message);return false}finally{if(btn)btn.disabled=false}}
+async function act(fn,ok,btn){if(btn)btn.disabled=true;try{await fn();toast(ok);await load();return true}catch(e){toast(/column|schema cache/i.test(e.message)?"Run update9.sql in Supabase SQL Editor first, then try again.":e.message);return false}finally{if(btn)btn.disabled=false}}
 $("main").addEventListener("click",e=>{const b=e.target.closest("[data-a],[data-m],[data-t],[data-go]");if(!b)return;const d=b.dataset,id=+d.id;
  if(d.t){tab=d.t;render()}else if(d.go){tab=d.go;render()}
  else if(d.a=="del"){if(confirm("Delete this report permanently?"))act(async()=>{if(LIVE&&reports.find(x=>x.id==id)?.status=="approved")await bot("reject",id);await db.remove("reports",id)},"Report deleted",b)}
