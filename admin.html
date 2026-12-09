@@ -276,7 +276,7 @@ const db={
   const r=await api(`/rest/v1/fb_${t}?id=eq.${+id}`,{method:"PATCH",body:row,headers:{Prefer:"return=representation"}});if(!r.length)throw new Error("Not allowed or not found")},
  async remove(t,id){if(!LIVE){const d=local.read();d[t]=(d[t]||[]).filter(x=>x.id!=id);return local.write(d)}
   const r=await api(`/rest/v1/fb_${t}?id=eq.${+id}`,{method:"DELETE",headers:{Prefer:"return=representation"}});if(!r.length)throw new Error("Not allowed or not found")},
- async settings(){if(!LIVE)return{...DEF,...local.read().settings};const r=await api("/rest/v1/fb_settings?id=eq.1&select=data");return{...DEF,...(r[0]?.data||{})}},
+ async settings(){if(!LIVE)return{...DEF,...local.read().settings};const r=await api("/rest/v1/fb_settings?id=eq.1&select=data");const o={...DEF,...(r[0]?.data||{})};if(/t\.me\/(avoidreportxbot|fraudsreportbot)/i.test(o.bot||""))o.bot=DEF.bot;return o},
  async saveSettings(data){if(!LIVE){const d=local.read();d.settings=data;return local.write(d)}
   await api("/rest/v1/fb_settings",{method:"POST",body:{id:1,data},headers:{Prefer:"resolution=merge-duplicates,return=minimal"}})}
 };
