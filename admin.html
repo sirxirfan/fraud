@@ -233,7 +233,7 @@ video.av{background:#101018;padding:0}
  <details class="g card" id="addbox"><summary>Add report manually</summary><form id="rf"><label class="f">Scammer username<input id="r_u" required></label><label class="f">Telegram ID<input id="r_i" type="text"></label><label class="f">Scam value (example: 10$ or 500 INR)<input id="r_a" maxlength="40"></label><label class="f">Platform<select id="r_p"><option>Telegram</option></select></label>
  <label class="f">Reason<textarea id="r_r" rows="3" required></textarea></label><label class="f">Proof link (https)<input id="r_e" type="url"></label><button class="btn p wide">Save as Pending</button></form></details><div id="rlist"></div></section>
 <section id="mm"><h2>Middlemen</h2><form class="g card" id="mf"><b id="mtitle">Add middleman</b>
- <label class="logo"><span id="mprev" class="av"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Upload logo or 5s video<small>Photo, or MP4 / WEBM up to 5 seconds and 8 MB</small></span><input type="file" id="m_f" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" hidden></label>
+ <label class="logo"><span id="mprev" class="av"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span>Upload logo or 5s video<small>Photo, or MP4 / WEBM up to 10 seconds and 20 MB</small></span><input type="file" id="m_f" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" hidden></label>
  <label class="f">Name<input id="m_n" required></label><label class="f">Username<input id="m_u" required placeholder="@username"></label><label class="f">Fee<input id="m_fee" maxlength="40" placeholder="2% ($0.5 MIN)"></label><label class="f">Short note<input id="m_t" maxlength="100" placeholder="Instant Responses"></label><label class="f">Contact link (https)<input id="m_c" type="url"></label><label class="f">Vouches link (https)<input id="m_v" type="url"></label>
  <button class="btn p wide" id="msave">Add</button><button type="button" class="btn g wide" id="mcancel" hidden>Cancel</button></form><div id="mlist"></div></section>
 <section id="settings"><h2>Settings</h2><label class="g card row rv"><span>Notifications on</span><input type="checkbox" class="tg" id="ntf"></label><label class="g card row rv"><span>Alert sound</span><input type="checkbox" class="tg" id="snd"></label>
@@ -385,12 +385,12 @@ $("#rf").onsubmit=async e=>{e.preventDefault();if(await act(()=>db.add("reports"
 function resetMM(){editing=null;logo="";$("#mf").reset();$("#mprev").outerHTML=`<span id="mprev" class="av">+</span>`;$("#mtitle").textContent="Add middleman";$("#msave").textContent="Add";$("#mcancel").hidden=true}
 $("#mcancel").onclick=resetMM;
 let file=null;
-async function pickVideo(f){if(f.size>8*1048576)throw new Error("Video is larger than 8 MB");
+async function pickVideo(f){if(f.size>20*1048576)throw new Error("Video is larger than 20 MB");
  const v=document.createElement("video"),src=URL.createObjectURL(f);v.preload="metadata";v.muted=true;
  await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error("This video cannot be played. Use an MP4 (H.264) file"));v.src=src});
  const length=v.duration,w=v.videoWidth;URL.revokeObjectURL(src);
  if(!w)throw new Error("This video cannot be played. Use an MP4 (H.264) file");
- if(!(length<=5.5))throw new Error("Video must be 5 seconds or shorter");
+ if(!(length<=10.5))throw new Error("Video must be 10 seconds or shorter");
  file=new Blob([f],{type:f.type=="video/webm"?"video/webm":"video/mp4"});
  logo=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(file)});
  $("#mprev").outerHTML=vidTag(logo,"mprev")}
