@@ -28,6 +28,7 @@ h2{font-size:16px;margin:24px 0 8px}
 #lb button{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid #444;background:#111;color:#fff;font-size:20px}
 #lb .nv{top:50%;width:40px;height:40px;transform:translateY(-50%)}#lb .pv{left:10px;right:auto}#lb .nx{right:10px}
 audio{width:100%;margin-bottom:14px}
+.viewch{display:block;text-align:center;padding:15px;border-radius:12px;background:linear-gradient(135deg,#ff2d3d,#a10015);color:#fff;font-weight:800;text-decoration:none;margin:6px 0 16px}
 .file{display:block;padding:14px;border:1px solid #333;border-radius:8px;margin-bottom:14px}
 p.note{color:#999}
 </style>
@@ -138,9 +139,9 @@ async function load(){const id=parseInt(new URLSearchParams(location.search).get
   if(!d){out.innerHTML='<p class="note">This report is not available.</p>';return}
   items=[];const pr=d.proofs||[],th=pr.map(thumb).join(""),list=(th?`<div class="grid">${th}</div>`:"")+pr.map(other).join(""),p=profileUrl(d),link=safeUrl(d.evidence_url);
   document.title=d.username+" | Proofs";
-  out.innerHTML=`<div class="head"><div><small>UID: ${esc(d.tg_id||"N/A")}</small><b>${esc(d.username)}</b><small>${esc(d.platform)}</small></div><div class="amt"><small>${d.kind=="imposter"?"Impersonating "+esc(d.real_username||"N/A")+" | Loss":"Scam value"}</small><b>${esc(d.amount||"N/A")}</b></div></div>
+  out.innerHTML=`<div class="head"><div><small>UID: ${esc(d.tg_id||"N/A")}</small><b>${esc(d.username)}</b>${d.name?`<small>Name: ${esc(d.name)}</small>`:""}<small>${esc(d.platform)}</small></div><div class="amt"><small>${d.kind=="imposter"?"Impersonating "+esc(d.real_username||"N/A")+" | Loss":"Scam value"}</small><b>${esc(d.amount||"N/A")}</b></div></div>
   <div class="links">${p?`<a href="${esc(p)}">View Profile</a>`:""}<a href="index.html#mm">Trusted Middlemen</a><a href="https://t.me/avoidzonebot?start=appeal_${+d.id}" target="_blank" rel="noopener">Appeal</a><a href="index.html#rules">Rules</a></div>
-  <h2>About this scam</h2><p class="reason">${esc(d.reason)}</p><h2>Proofs</h2>${list}${link?`<a class="file" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open proof link</a>`:""}${list||link?"":'<p class="note">No proof files available.</p>'}`}
+  <h2>About this scam</h2><p class="reason">${esc(d.reason)}</p>${link?`<a class="viewch" href="${esc(link)}" target="_blank" rel="noopener noreferrer">View proof in channel</a>`:""}${list?`<h2>Proofs</h2>${list}`:""}${list||link?"":'<p class="note">No proof available.</p>'}`}
  catch(e){out.innerHTML='<p class="note">Could not load this report. Check your connection and refresh.</p>'}}
 load();
 </script>
