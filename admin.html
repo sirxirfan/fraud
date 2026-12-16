@@ -265,7 +265,7 @@ const BADKEY=KEY&&isSecret(KEY),LIVE=!!(URL_&&KEY&&!BADKEY);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||"")?u:"";
 const safeImg=u=>safeUrl(u)||(/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(u||"")?u:"");
-const DEF={theme:"#ff1f2d",speed:1,liquid:true,per:5,title:"Welcome to your",highlight:"Scam-Free",title2:"Website",subtitle:"Check before you deal. Stay safe and help others stay safe.",notice:"",video:"",howto:"",promo_text:"Get Your Ad Posted Here",promo_link:"https://t.me/irfanogu",bot:"https://t.me/avoidzonebot",handle:"easeassists",site:"www.easeassist.in"};
+const DEF={theme:"#ff1f2d",speed:1,liquid:true,per:5,title:"Welcome to your",highlight:"Scam-Free",title2:"Website",subtitle:"Check before you deal. Stay safe and help others stay safe.",notice:"",video:"",howto:"",promo_text:"Get Your Ad Posted Here",promo_link:"https://t.me/irfanogu",bot:"https://t.me/avoidzonebot",handle:"easeassist",site:"www.easeassist.in"};
 let CONF={...DEF};
 /* data: Supabase when configured, otherwise this browser only (preview) */
 let session=null;try{session=JSON.parse(sessionStorage.getItem("fb_session"))}catch(e){}
