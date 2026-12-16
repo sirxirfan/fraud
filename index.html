@@ -519,7 +519,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 const watch=()=>mn.querySelectorAll(".card.g:not(.fxw),article.g:not(.fxw)").forEach(c=>{c.classList.add("fxw");io.observe(c)});
 new MutationObserver(watch).observe(mn,{childList:true,subtree:true});watch();setTimeout(()=>document.querySelectorAll(".fxw:not(.in)").forEach(c=>{const r=c.getBoundingClientRect();if(r.top<innerHeight)c.classList.add("in")}),1200)}catch(e){}})();
 
-try{const T=window.Telegram&&Telegram.WebApp;if(T){T.ready();T.expand();try{T.setHeaderColor("#000000");T.setBackgroundColor("#000000");T.setBottomBarColor&&T.setBottomBarColor("#000000")}catch(e){}document.documentElement.classList.add("tg");if(location.hash.indexOf("tgWebApp")>-1)history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
+try{const T=window.Telegram&&Telegram.WebApp;if(T){T.ready();T.expand();try{T.setHeaderColor("#000000");T.setBackgroundColor("#000000");T.setBottomBarColor&&T.setBottomBarColor("#000000")}catch(e){}document.documentElement.classList.add("tgapp");if(location.hash.indexOf("tgWebApp")>-1)history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
 </script>
 </body>
 </html>
