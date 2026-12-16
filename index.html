@@ -284,7 +284,14 @@ section>h2,.sec h2{font-size:24px;margin:6px 0 14px}
 .g.live,.live{display:none!important}
 h1{margin-top:0!important}
 .promo{margin-bottom:12px!important}
+
+/* v3g search bar: no moving streak, no autofill */
+.find.g::after{display:none!important;content:none!important;animation:none!important}
+.find.g{border:1.5px solid rgb(255 80 90/.45)!important;background:rgb(255 255 255/.04)!important}
+.find:focus-within{box-shadow:none!important;border-color:rgb(255 80 90/.9)!important}
+.find input#hq{font-size:16px}
 </style>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
 <div id="bg" aria-hidden="true"><canvas id="fx"></canvas></div>
@@ -299,7 +306,7 @@ h1{margin-top:0!important}
  <div class="vslot rv" id="hv" hidden></div>
  <a class="promo rv" id="promo" href="https://t.me/irfanogu" target="_blank" rel="noopener"><b id="promot">Get Your Ad Posted Here</b><small>Paid promotion</small></a>
  <div class="hero rv"><div class="g live"><i></i>Online 24/7</div><h1><span id="t1">Scam Report</span><br><span id="t3">Database</span><span id="t2" hidden></span></h1><p id="sub">Explore verified scam reports and stay one step ahead of online threats. Awareness keeps you protected.</p><div class="g card notice" id="notice" hidden></div></div>
- <form class="g find rv" id="hs" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" name="lookup" placeholder="Username or ID" aria-label="Username or ID" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="search" data-lpignore="true"><button class="btn p">Check</button></form>
+ <form class="g find rv" id="hs" role="search" autocomplete="off" novalidate><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="hq" type="search" name="q_find" placeholder="Search username or ID" aria-label="Search username or ID" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" inputmode="search" enterkeyhint="search" data-lpignore="true" data-1p-ignore="true" data-form-type="other" readonly onfocus="this.removeAttribute('readonly')"><button class="btn p">Check</button></form>
  <div class="g strip rv"><div><b id="n1">0</b><span>Scammers</span></div><div><b id="n2">0</b><span>Imposters</span></div><div><b id="n3">0</b><span>Reports</span></div><div><b>24/7</b><span>Support</span></div></div>
  <div class="two rv"><a class="btn p" href="https://t.me/avoidzonebot" target="_blank" rel="noopener" data-bot><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg>Report Scammer</a><a class="btn g" href="#mm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg>Verified MM</a></div>
  <h2 class="rv">Why AvoidZone</h2><div class="g card feat rv"><em><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></em><span><b>Admin Verified</b>Every report is reviewed before publishing</span></div><div class="g card feat rv"><em><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></svg></em><span><b>Proof Based</b>Reports need screenshots or videos</span></div><div class="g card feat rv"><em><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></em><span><b>Quick Search</b>Look up a username or ID in seconds</span></div>
@@ -322,7 +329,7 @@ h1{margin-top:0!important}
  <button class="g card row rv" id="share" style="width:100%;border:0;cursor:pointer"><span>Share this website</span><b>Share</b></button>
  <a class="g card row rv" id="support" target="_blank" rel="noopener"><span>Contact support</span><b>Open</b></a>
  <p class="rv" style="font-size:12.500px;padding:4px 8px">Notifications alert you about newly published reports while this website is open.</p></section>
-<footer><p>Powered by <a id="fh" href="https://t.me/easeassists" target="_blank" rel="noopener">@easeassists</a></p><p><a id="fs2" href="https://www.easeassist.in" target="_blank" rel="noopener">www.easeassist.in</a></p><small>&copy; 2026 AvoidZone. All rights reserved.</small></footer>
+<footer><p>Powered by <a id="fh" href="https://t.me/easeassist" target="_blank" rel="noopener">@easeassist</a></p><p><a id="fs2" href="https://www.easeassist.in" target="_blank" rel="noopener">www.easeassist.in</a></p><small>&copy; 2026 AvoidZone. All rights reserved.</small></footer>
 </main>
 <nav class="g" aria-label="Main"><div id="pill"><i></i></div><a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a><a href="#list"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Scam</span></a><a href="#mm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span>MM</span></a></nav>
 <script src="config.js"></script>
@@ -335,7 +342,7 @@ const BADKEY=KEY&&isSecret(KEY),LIVE=!!(URL_&&KEY&&!BADKEY);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/i.test(u||"")?u:"";
 const safeImg=u=>safeUrl(u)||(/^data:image\/(png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(u||"")?u:"");
-const DEF={theme:"#ff1f2d",speed:1,liquid:true,per:5,title:"Welcome to your",highlight:"Scam-Free",title2:"Website",subtitle:"Check before you deal. Stay safe and help others stay safe.",notice:"",video:"",howto:"",promo_text:"Get Your Ad Posted Here",promo_link:"https://t.me/irfanogu",bot:"https://t.me/avoidzonebot",handle:"easeassists",site:"www.easeassist.in"};
+const DEF={theme:"#ff1f2d",speed:1,liquid:true,per:5,title:"Welcome to your",highlight:"Scam-Free",title2:"Website",subtitle:"Check before you deal. Stay safe and help others stay safe.",notice:"",video:"",howto:"",promo_text:"Get Your Ad Posted Here",promo_link:"https://t.me/irfanogu",bot:"https://t.me/avoidzonebot",handle:"easeassist",site:"www.easeassist.in"};
 let CONF={...DEF};
 /* data: Supabase when configured, otherwise this browser only (preview) */
 let session=null;try{session=JSON.parse(sessionStorage.getItem("fb_session"))}catch(e){}
@@ -377,7 +384,7 @@ function applyLook(){const hex=/^#[0-9a-f]{6}$/i.test(CONF.theme)?CONF.theme:DEF
 function menu(o){document.body.classList.toggle("menu-open",o);$("#open").setAttribute("aria-expanded",o);$("#drawer").inert=!o}
 function jiggle(el){el.classList.remove("jig");void el.offsetWidth;el.classList.add("jig")}
 const io="IntersectionObserver" in window?new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})):null;
-function reveal(){$$("section.on .rv:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"))}
+function reveal(){$$("section.on .rv:not(.in)").forEach(el=>el.classList.add("in"))}
 function router(pages,tabs){function route(){const k=location.hash.slice(1),h=pages.includes(k)?k:"home";
   $$("section").forEach(s=>s.classList.toggle("on",s.id==h));$$("nav a,#drawer a").forEach(a=>a.classList.toggle("on",a.hash=="#"+h));
   const i=tabs.indexOf(h),p=$("#pill");p.style.opacity=i<0?0:1;if(i>=0)p.style.transform=`translateX(${i*100}%)`;menu(false);scrollTo(0,0);reveal()}
@@ -486,7 +493,7 @@ function vids(){const h=vurl(CONF.video),w=vurl(CONF.howto),hv=$("#hv"),hw=$("#h
 function content(){vids();
  $("#notice").hidden=!CONF.notice;$("#notice").textContent=CONF.notice;
  $$("[data-bot]").forEach(a=>a.href=safeUrl(CONF.bot)||DEF.bot);
- const h=String(CONF.handle).replace(/[^A-Za-z0-9_]/g,"");$("#fh").textContent="@"+h;$("#fh").href=$("#support").href="https://t.me/"+h;
+ const h=String(CONF.handle).replace(/[^A-Za-z0-9_]/g,"").replace(/^easeassists$/i,"easeassist");$("#fh").textContent="@"+h;$("#fh").href=$("#support").href="https://t.me/"+h;
  const s=String(CONF.site).replace(/^https?:\/\//,"");$("#fs2").textContent=s;$("#fs2").href=safeUrl("https://"+s)||"#"}
 let sig="";
 async function load(){try{const [c,r,m]=await Promise.all([db.settings(),db.list("reports"),db.list("middlemen")]);
@@ -499,7 +506,7 @@ $("#mms").onclick=async e=>{const b=e.target.closest("[data-copy]");if(!b)return
 $("#chips").onclick=e=>{const p=e.target.dataset.pl;if(p){plat=p;page=1;render()}};
 $("#hs").onsubmit=e=>{e.preventDefault();$("#q").value=$("#hq").value.trim();plat="All";page=1;render();$("#hq").blur();location.hash="list"};$("#pager").onclick=e=>{const p=e.target.dataset.p;if(p){page=+p;render();scrollTo(0,0)}};
 
-if(location.hash.length>1)$("#go").click();
+
 function toggle(id,key,apply){const el=$(id);el.checked=store.get(key)=="1";el.onchange=()=>{store.set(key,el.checked?"1":"0");apply&&apply(el.checked)}}
 toggle("#ntf","ntf",askNotify);toggle("#snd","snd",v=>v&&beep());toggle("#calm","calm",v=>{calm=v;applyLook()});
 $("#fs").value=store.get("fs")||"1";$("main").style.zoom=$("#fs").value;$("#fs").onchange=e=>{store.set("fs",e.target.value);$("main").style.zoom=e.target.value};
@@ -511,6 +518,8 @@ setInterval(()=>{if(!document.hidden)load()},LIVE?45000:3000);addEventListener("
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.06});
 const watch=()=>mn.querySelectorAll(".card.g:not(.fxw),article.g:not(.fxw)").forEach(c=>{c.classList.add("fxw");io.observe(c)});
 new MutationObserver(watch).observe(mn,{childList:true,subtree:true});watch();setTimeout(()=>document.querySelectorAll(".fxw:not(.in)").forEach(c=>{const r=c.getBoundingClientRect();if(r.top<innerHeight)c.classList.add("in")}),1200)}catch(e){}})();
+
+try{const T=window.Telegram&&Telegram.WebApp;if(T){T.ready();T.expand();try{T.setHeaderColor("#000000");T.setBackgroundColor("#000000");T.setBottomBarColor&&T.setBottomBarColor("#000000")}catch(e){}document.documentElement.classList.add("tg");if(location.hash.indexOf("tgWebApp")>-1)history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
 </script>
 </body>
 </html>
