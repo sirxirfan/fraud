@@ -453,21 +453,23 @@ const scard=d=>{SC[d.id]=d;const p=profileUrl(d),n=String(d.username||""),imp=d.
  <small class="s2c">Case #${+d.id}</small><hr>${why?`<p class="s2r">${why}</p>`:""}
  <div class="acts2"><button type="button" class="btn wh" data-rep="${+d.id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/></svg>View Report</button><a class="btn p" href="proof.html?id=${+d.id}">Proof</a></div></article>`};
 
-/* report detail sheet: opens from the View Report button; Proof goes to the proof page, Back closes it */
+/* report detail pop-up: opens from View Report, or straight from a channel post (?r=ID) */
+const rvClose=()=>{const m=document.querySelector(".rvb");if(m){m.remove();document.body.style.overflow="";try{if(location.search)history.replaceState(null,"",location.pathname+location.hash)}catch{}}};
+function openRep(id){const d=SC[id]||(typeof reports!="undefined"&&reports.find(x=>x.id==id));if(!d)return false;rvClose();
+ const imp=d.kind=="imposter",p=profileUrl(d),uid=String(d.tg_id||"");
+ const why=imp?`Impersonating ${esc(d.real_username||"another account")}${d.real_tg_id&&d.real_tg_id!=d.real_username?" ("+esc(d.real_tg_id)+")":""}`:esc(d.reason||"");
+ const dt=d.created_at?new Date(d.created_at).toLocaleDateString("en-GB"):"";
+ const m=document.createElement("div");m.className="rvb";m.innerHTML=`<div class="rvc" role="dialog" aria-modal="true"><button type="button" class="rvx" data-rvclose aria-label="Close">&times;</button>
+ <div class="rvh">${p?`<a href="${esc(p)}" target="_blank" rel="noopener noreferrer"><u>${esc(d.username)}</u></a>`:`<u>${esc(d.username)}</u>`}<b>${imp?"Imposter":esc(d.amount||"")}</b></div>
+ <div class="rvu"><i>Report #${+d.id}</i><i>UID: ${esc(uid||"not available")}</i>${uid?`<button type="button" class="cpy" data-copy="${esc(uid)}">Copy UID</button>`:""}</div>
+ ${d.name&&!imp?`<div class="rvk">Name: <b>${esc(d.name)}</b></div>`:""}
+ <div class="rvk">Report Description:</div><p class="rvp">${why||"No summary."}</p>${dt?`<div class="rvk">Date: <b>${esc(dt)}</b></div>`:""}
+ <a class="btn p rvb1" href="proof.html?id=${+d.id}">View Proof</a><button type="button" class="btn rvb2" data-rvclose>Back to Reports</button></div>`;
+document.body.appendChild(m);document.body.style.overflow="hidden";return true}
 document.addEventListener("click",async e=>{const cp=e.target.closest(".rvc [data-copy]");if(cp){try{await navigator.clipboard.writeText(cp.dataset.copy);toast("UID copied")}catch{}return}
- const o=e.target.closest("[data-rep]");
- if(o){const d=SC[o.dataset.rep];if(!d)return;const imp=d.kind=="imposter",p=profileUrl(d),uid=String(d.tg_id||"");
-  const why=imp?`Impersonating ${esc(d.real_username||"another account")}${d.real_tg_id&&d.real_tg_id!=d.real_username?" ("+esc(d.real_tg_id)+")":""}`:esc(d.reason||"");
-  const dt=d.created_at?new Date(d.created_at).toLocaleDateString("en-GB"):"";
-  const m=document.createElement("div");m.className="rvb";m.innerHTML=`<div class="rvc" role="dialog" aria-modal="true"><button type="button" class="rvx" data-rvclose aria-label="Close">&times;</button>
-  <div class="rvh">${p?`<a href="${esc(p)}" target="_blank" rel="noopener noreferrer"><u>${esc(d.username)}</u></a>`:`<u>${esc(d.username)}</u>`}<b>${imp?"Imposter":esc(d.amount||"")}</b></div>
-  <div class="rvu"><i>Report #${+d.id}</i><i>UID: ${esc(uid||"not available")}</i>${uid?`<button type="button" class="cpy" data-copy="${esc(uid)}">Copy UID</button>`:""}</div>
-  ${d.name&&!imp?`<div class="rvk">Name: <b>${esc(d.name)}</b></div>`:""}
-  <div class="rvk">Report Description:</div><p class="rvp">${why||"No summary."}</p>${dt?`<div class="rvk">Date: <b>${esc(dt)}</b></div>`:""}
-  <a class="btn p rvb1" href="proof.html?id=${+d.id}">Proof</a><button type="button" class="btn rvb2" data-rvclose>Back</button></div>`;
-  document.body.appendChild(m);document.body.style.overflow="hidden";return}
- if(e.target.closest("[data-rvclose]")||e.target.classList.contains("rvb")){const m=document.querySelector(".rvb");if(m){m.remove();document.body.style.overflow=""}}});
-document.addEventListener("keydown",e=>{if(e.key=="Escape"){const m=document.querySelector(".rvb");if(m){m.remove();document.body.style.overflow=""}}});
+ const o=e.target.closest("[data-rep]");if(o){openRep(o.dataset.rep);return}
+ if(e.target.closest("[data-rvclose]")||e.target.classList.contains("rvb"))rvClose()});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")rvClose()});
 const TICK='<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Verified middleman"><path fill="#1d9bf0" d="M12 1.500l2.600 2 3.300-.100 1 3.100 2.700 1.900-1.100 3.100 1.100 3.100-2.700 1.900-1 3.100-3.300-.100-2.600 2-2.600-2-3.300.100-1-3.100-2.700-1.900 1.100-3.100L2.400 8.400l2.700-1.900 1-3.100 3.300.100z"/><path fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" d="M7.800 12.200l2.800 2.800 5.600-5.800"/></svg>';
 /* liquid background (WebGL, low resolution so it stays light; CSS gradient is the fallback) */
 const cv=$("#fx"),gl=null;
@@ -529,7 +531,8 @@ let sig="";
 async function load(){try{const [c,r,m]=await Promise.all([db.settings(),db.list("reports"),db.list("middlemen")]);
  const ok=r.filter(x=>x.status=="approved"),now=JSON.stringify([c,ok,m]);if(now==sig)return;sig=now;
  if(seen){const n=ok.filter(x=>!seen.has(x.id)).length;if(n&&store.get("ntf")=="1")notify(n+" new report(s) published")}seen=new Set(ok.map(x=>x.id));
- CONF=c;reports=ok.filter(r=>/^telegram$/i.test(r.platform||""));mms=m;applyLook();content();render()}catch(e){toast("Could not load data. Check your connection.")}}
+ CONF=c;reports=ok.filter(r=>/^telegram$/i.test(r.platform||""));mms=m;applyLook();content();render();
+ if(!window._rp){window._rp=1;const rid=parseInt(new URLSearchParams(location.search).get("r"),10);if(rid>0){const d=ok.find(x=>x.id==rid);if(d){SC[d.id]=d;openRep(d.id)}}}}catch(e){toast("Could not load data. Check your connection.")}}
 $("#q").oninput=()=>{page=1;render()};
 $("#items").onclick=async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast("UID copied")}catch(x){toast(b.dataset.copy)}};
 $("#mms").onclick=async e=>{const b=e.target.closest("[data-copy]");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);toast("Username copied")}catch(x){toast(b.dataset.copy)}};
