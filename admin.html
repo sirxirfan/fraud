@@ -256,6 +256,11 @@ img[src^="data:"]{border-radius:0!important;object-fit:contain}
  <button class="btn p wide">Save Changes</button></form></section>
 </main>
 <nav class="g" aria-label="Admin"><div id="pill"><i></i></div><a href="#home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg><span>Home</span></a><a href="#reports"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6zM14 3v5h5"/></svg><span>Reports</span></a><a href="#mm"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg><span>MM</span></a><a href="#settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Settings</span></a></nav>
+<div id="ed" role="dialog" aria-modal="true"><form class="g card" id="edf"><b id="edt">Edit report</b>
+ <label class="f">Username<input id="e_u" required maxlength="100"></label><label class="f">Telegram ID<input id="e_i" maxlength="20"></label><label class="f">Display name<input id="e_n" maxlength="100"></label><label class="f">Amount<input id="e_a" maxlength="40" placeholder="500$ or 5000 INR"></label>
+ <label class="f">Report description<textarea id="e_r" maxlength="1500"></textarea></label><label class="f">Proof channel link (https)<input id="e_l" type="url"></label>
+ <small id="edn" hidden>Amount, description and link update on the website right away. The old channel post keeps its old username and ID.</small>
+ <button class="btn p wide" id="edsave">Save changes</button><button type="button" class="btn g wide" id="edcancel">Cancel</button></form></div>
 <script src="config.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -453,10 +458,5 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 const watch=()=>mn.querySelectorAll(".card.g:not(.fxw),article.g:not(.fxw)").forEach(c=>{c.classList.add("fxw");io.observe(c)});
 new MutationObserver(watch).observe(mn,{childList:true,subtree:true});watch();setTimeout(()=>document.querySelectorAll(".fxw:not(.in)").forEach(c=>{const r=c.getBoundingClientRect();if(r.top<innerHeight)c.classList.add("in")}),1200)}catch(e){}})();
 </script>
-<div id="ed" role="dialog" aria-modal="true"><form class="g card" id="edf"><b id="edt">Edit report</b>
- <label class="f">Username<input id="e_u" required maxlength="100"></label><label class="f">Telegram ID<input id="e_i" maxlength="20"></label><label class="f">Display name<input id="e_n" maxlength="100"></label><label class="f">Amount<input id="e_a" maxlength="40" placeholder="500$ or 5000 INR"></label>
- <label class="f">Report description<textarea id="e_r" maxlength="1500"></textarea></label><label class="f">Proof channel link (https)<input id="e_l" type="url"></label>
- <small id="edn" hidden>Amount, description and link update on the website right away. The old channel post keeps its old username and ID.</small>
- <button class="btn p wide" id="edsave">Save changes</button><button type="button" class="btn g wide" id="edcancel">Cancel</button></form></div>
 </body>
 </html>
