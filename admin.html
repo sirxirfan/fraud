@@ -222,7 +222,8 @@ nav,nav.g{background:rgb(10 4 5/.55)!important;backdrop-filter:none!important;bo
 nav::after,nav.g::before,nav.g::after,nav a.on::after{display:none!important}
 
 img[src^="data:"]{border-radius:0!important;object-fit:contain}
-</style>
+#ed{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.72);overflow:auto}#ed.on{display:flex}
+#ed form{width:100%;max-width:460px;margin:auto;max-height:92vh;overflow:auto}#ed textarea{width:100%;min-height:110px;resize:vertical}#ed small{display:block;opacity:.7;margin:6px 0 10px}</style>
 </head>
 <body class="locked">
 <div id="bg" aria-hidden="true"><canvas id="fx"></canvas></div>
@@ -364,11 +365,11 @@ function loop(now){requestAnimationFrame(loop);if(now-last<32)return;const dt=Ma
 addEventListener("resize",size);size();requestAnimationFrame(loop);
 
 addEventListener("resize",size);size();requestAnimationFrame(loop);
-let reports=[],mms=[],tab="pending",editing=null,logo="",pendingSeen=null,timer,sig="";
+let editRep=null,reports=[],mms=[],tab="pending",editing=null,logo="",pendingSeen=null,timer,sig="";
 const bot=(action,id)=>api("/functions/v1/fb-bot",{method:"POST",body:{action,id}});
 const LABEL={all:"Total",pending:"Pending",approved:"Approved",rejected:"Disapproved"};
 const rcard=d=>`<div class="g card item"><div class="top"><b>${esc(d.username)}${d.kind=="imposter"?" (Imposter)":""}</b><span class="badge ${esc(d.status)}">${LABEL[d.status]||""}</span></div><p>${d.tg_id?"ID: "+esc(d.tg_id)+" | ":""}${esc(d.platform)}${d.amount?" | "+esc(d.amount):""}</p><p>${esc(d.reason)}</p>
- <div class="acts2">${d.status=="approved"?`<a class="btn g" href="proof.html?id=${+d.id}">View Proofs</a>`:ext(d.evidence_url,"Proof Link","g")}<button class="btn g" data-a="del" data-id="${+d.id}">Delete</button></div>
+ <div class="acts2">${d.status=="approved"?`<a class="btn g" href="proof.html?id=${+d.id}">View Proofs</a>`:ext(d.evidence_url,"Proof Link","g")}<button class="btn g" data-a="edit" data-id="${+d.id}">Edit</button><button class="btn g" data-a="del" data-id="${+d.id}">Delete</button></div>
  <div class="acts2">${d.status!="approved"?`<button class="btn ok" data-a="approved" data-id="${+d.id}">Approve</button>`:""}${d.status!="rejected"?`<button class="btn no" data-a="rejected" data-id="${+d.id}">Disapprove</button>`:""}</div></div>`;
 function count(el,to){const from=+el.textContent||0;if(from==to)return;const s=performance.now();(function f(n){const k=Math.min((n-s)/500,1);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)})(s)}
 function render(){const c={all:reports.length,pending:0,approved:0,rejected:0};reports.forEach(r=>c[r.status]++);
@@ -385,12 +386,20 @@ async function load(){if(document.body.classList.contains("locked"))return;try{c
 async function act(fn,ok,btn){if(btn)btn.disabled=true;try{await fn();toast(ok);await load();return true}catch(e){toast(/column|schema cache/i.test(e.message)?"Run update9.sql in Supabase SQL Editor first, then try again.":e.message);return false}finally{if(btn)btn.disabled=false}}
 $("main").addEventListener("click",e=>{const b=e.target.closest("[data-a],[data-m],[data-t],[data-go]");if(!b)return;const d=b.dataset,id=+d.id;
  if(d.t){tab=d.t;render()}else if(d.go){tab=d.go;render()}
+ else if(d.a=="edit"){const x=reports.find(y=>y.id==id);if(!x)return;editRep=id;
+  [["e_u",x.username],["e_i",x.tg_id],["e_n",x.name],["e_a",x.amount],["e_r",x.reason],["e_l",x.evidence_url]].forEach(p=>$("#"+p[0]).value=p[1]||"");
+  $("#edt").textContent="Edit report #"+id;$("#edn").hidden=x.status!="approved";$("#ed").classList.add("on")}
  else if(d.a=="del"){if(confirm("Delete this report permanently?"))act(async()=>{if(LIVE&&reports.find(x=>x.id==id)?.status=="approved")await bot("reject",id);await db.remove("reports",id)},"Report deleted",b)}
  else if(d.a)act(()=>LIVE?bot(d.a=="approved"?"approve":"reject",id):db.edit("reports",id,{status:d.a}),d.a=="approved"?(LIVE?"Approved: website and channel":"Approved and listed on website"):"Disapproved. Nothing is published.",b);
  else if(d.m=="del"){if(confirm("Delete this middleman?"))act(async()=>{if(LIVE)try{await bot("mmunpub",id)}catch(e){}await db.remove("middlemen",id)},"Middleman deleted",b)}
  else if(d.m=="edit"){const m=mms.find(x=>x.id==id);editing=id;logo=m.logo_url||"";["m_n:name","m_u:username","m_fee:fee","m_t:note","m_c:contact_url","m_v:vouch_url"].forEach(p=>{const[a,k]=p.split(":");$("#"+a).value=m[k]||""});
   $("#mprev").outerHTML=avatar(m).replace('class="av"','class="av" id="mprev"');$("#mtitle").textContent="Edit middleman";$("#msave").textContent="Save";$("#mcancel").hidden=false;scrollTo({top:0,behavior:"smooth"})}});
 $("#q").oninput=render;
+$("#edcancel").onclick=()=>{$("#ed").classList.remove("on");editRep=null};
+$("#edf").onsubmit=async e=>{e.preventDefault();if(!editRep)return;let l=$("#e_l").value.trim();if(l&&!safeUrl(l)){toast("Links must start with https://");return}
+ const u=$("#e_u").value.trim(),row={username:u,tg_id:$("#e_i").value.trim()||null,name:$("#e_n").value.trim()||null,amount:$("#e_a").value.trim()||null,reason:$("#e_r").value.trim()||"See proof.",evidence_url:l||null};
+ if(!u){toast("Username is required");return}
+ if(await act(()=>db.edit("reports",editRep,row),"Report updated",$("#edsave"))){$("#ed").classList.remove("on");editRep=null}};
 const link_=id=>{const v=$(id).value.trim();if(v&&!safeUrl(v))throw new Error("Links must start with https://");return v||null};
 $("#rf").onsubmit=async e=>{e.preventDefault();if(await act(()=>db.add("reports",{username:$("#r_u").value.trim(),tg_id:$("#r_i").value.trim()||null,amount:$("#r_a").value.trim()||null,platform:$("#r_p").value,reason:$("#r_r").value.trim(),evidence_url:link_("#r_e"),status:"pending"}),"Saved as pending",e.submitter)){e.target.reset();$("#addbox").open=false;tab="pending";render()}};
 function resetMM(){editing=null;logo="";$("#mf").reset();$("#mprev").outerHTML=`<span id="mprev" class="av">+</span>`;$("#mtitle").textContent="Add middleman";$("#msave").textContent="Add";$("#mcancel").hidden=true}
@@ -444,5 +453,10 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 const watch=()=>mn.querySelectorAll(".card.g:not(.fxw),article.g:not(.fxw)").forEach(c=>{c.classList.add("fxw");io.observe(c)});
 new MutationObserver(watch).observe(mn,{childList:true,subtree:true});watch();setTimeout(()=>document.querySelectorAll(".fxw:not(.in)").forEach(c=>{const r=c.getBoundingClientRect();if(r.top<innerHeight)c.classList.add("in")}),1200)}catch(e){}})();
 </script>
+<div id="ed" role="dialog" aria-modal="true"><form class="g card" id="edf"><b id="edt">Edit report</b>
+ <label class="f">Username<input id="e_u" required maxlength="100"></label><label class="f">Telegram ID<input id="e_i" maxlength="20"></label><label class="f">Display name<input id="e_n" maxlength="100"></label><label class="f">Amount<input id="e_a" maxlength="40" placeholder="500$ or 5000 INR"></label>
+ <label class="f">Report description<textarea id="e_r" maxlength="1500"></textarea></label><label class="f">Proof channel link (https)<input id="e_l" type="url"></label>
+ <small id="edn" hidden>Amount, description and link update on the website right away. The old channel post keeps its old username and ID.</small>
+ <button class="btn p wide" id="edsave">Save changes</button><button type="button" class="btn g wide" id="edcancel">Cancel</button></form></div>
 </body>
 </html>
