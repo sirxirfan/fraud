@@ -140,8 +140,8 @@ async function load(){const id=parseInt(new URLSearchParams(location.search).get
   items=[];const pr=d.proofs||[],th=pr.map(thumb).join(""),list=(th?`<div class="grid">${th}</div>`:"")+pr.map(other).join(""),p=profileUrl(d),link=safeUrl(d.evidence_url);
   document.title=d.username+" | Proofs";
   out.innerHTML=`<div class="head"><div><small>UID: ${esc(d.tg_id||"N/A")}</small><b>${esc(d.username)}</b>${d.name?`<small>Name: ${esc(d.name)}</small>`:""}<small>${esc(d.platform)}</small></div><div class="amt"><small>${d.kind=="imposter"?"Impersonating "+esc(d.real_username||"N/A")+" | Loss":"Scam value"}</small><b>${esc(d.amount||"N/A")}</b></div></div>
-  <div class="links">${p?`<a href="${esc(p)}">View Profile</a>`:""}<a href="index.html#mm">Trusted Middlemen</a><a href="https://t.me/avoidzonebot?start=appeal_${+d.id}" target="_blank" rel="noopener">Appeal</a><a href="index.html#rules">Rules</a></div>
-  <h2>About this scam</h2><p class="reason">${esc(d.reason)}</p>${list?`<h2>Proofs</h2>${list}`:""}${link?`<a class="viewch" href="${esc(link)}" target="_blank" rel="noopener noreferrer">View proof in channel</a>`:""}${list||link?"":'<p class="note">No proof available.</p>'}`}
+  <div class="links"><a href="index.html#mm">Trusted Middlemen</a><a href="https://t.me/avoidzonebot?start=appeal_${+d.id}" target="_blank" rel="noopener">Appeal</a></div>
+  <h2><b>Report Description</b></h2><p class="reason">${esc(d.reason)}</p>${list?`<h2>Proofs</h2>${list}`:""}${link?`<a class="viewch" href="${esc(link)}" target="_blank" rel="noopener noreferrer">View proof in channel</a>`:""}${list||link?"":'<p class="note">No proof available.</p>'}`}
  catch(e){out.innerHTML='<p class="note">Could not load this report. Check your connection and refresh.</p>'}}
 load();
 </script>
