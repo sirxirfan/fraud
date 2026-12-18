@@ -510,9 +510,9 @@ let plat="All";const PLATS=["All","Scammers","Imposters"];
 function render(){const q=$("#q").value.trim().toLowerCase().replace(/^@/,""),f=reports.filter(d=>(plat=="All"||(plat=="Scammers"?d.kind!="imposter":d.kind=="imposter"))&&[d.username,d.tg_id,d.platform].join(" ").toLowerCase().includes(q));
  $("#chips").innerHTML=PLATS.map(p=>`<button type="button" data-pl="${p}" aria-pressed="${p==plat}">${p}</button>`).join("");
  $("#count").textContent=f.length+(f.length==1?" report":" reports");
- const per=+CONF.per||5,max=Math.max(1,Math.ceil(f.length/per));page=Math.min(page,max);
+ const per=10,max=Math.max(1,Math.ceil(f.length/per));page=Math.min(page,max);
  $("#items").innerHTML=f.slice((page-1)*per,page*per).map(card).join("")||empty(icon("list"),q||plat!="All"?"No matching reports":"No reports yet","An empty result does not guarantee that a person is safe.");
- $("#pager").innerHTML=max<2?"":Array.from({length:max},(_,i)=>`<button class="btn ${page==i+1?"p":"g"}" data-p="${i+1}">${i+1}</button>`).join("");
+ $("#pager").innerHTML=max<2?"":(page>1?`<button class="btn g" data-p="${page-1}" aria-label="Previous page">&lt;</button>`:"")+Array.from({length:Math.min(max,page+1)-Math.max(1,page-1)+1},(_,i)=>{const n=Math.max(1,page-1)+i;return`<button class="btn ${page==n?"p":"g"}" data-p="${n}">${n}</button>`}).join("")+(page<max?`<button class="btn g" data-p="${page+1}" aria-label="Next page">&gt;</button>`:"")
  const mh=mms.map(mmCard).join("")||empty(icon("mm"),"No verified middlemen yet","Verified profiles will appear here once the admin adds them.");if($("#mms")._h!==mh){$("#mms").innerHTML=mh;$("#mms")._h=mh}
  $("#n1").textContent=new Set(reports.filter(r=>r.kind!="imposter").map(r=>String(r.tg_id||r.username).toLowerCase())).size;$("#n2").textContent=reports.filter(r=>r.kind=="imposter").length;$("#n3").textContent=reports.length}
 const vurl=u=>/^https:\/\/[^\s"'<>]+\.(mp4|webm)(\?[^\s"'<>]*)?$/i.test(u||"")?u:"";
