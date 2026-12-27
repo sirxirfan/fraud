@@ -146,7 +146,8 @@ async function loadResolved(id){
   items=[];const pr=d.proofs||[],th=pr.map(thumb).join(""),list=(th?`<div class="grid">${th}</div>`:"")+pr.map(other).join("");
   document.title=d.username+" | Resolved";
   out.innerHTML=`<div class="head"><div><small>UID: ${esc(d.tg_id||"N/A")}</small><b>${esc(d.username)}</b></div><div class="amt"><small>Status</small><b>Resolved</b></div></div>
-  <p class="reason">The appeal was accepted and this user was removed from the list.</p>${list?`<h2>Appeal proof</h2>${list}`:""}`}
+  ${pr.filter(p=>p.type=="note").map(p=>`<h2><b>What happened</b></h2><p class="reason">${esc(p.text)}</p><small>Written by the user who appealed.</small>`).join("")}
+  <h2><b>How it was resolved</b></h2><p class="reason">The admin reviewed the appeal and its proof and accepted it${when(d.created_at)?" on "+when(d.created_at):""}. This user was removed from the list.</p>${list?`<h2>Appeal proof</h2>${list}`:""}`}
  catch(e){out.innerHTML='<p class="note">Could not load this page. Check your connection and refresh.</p>'}}
 async function load(){const q=new URLSearchParams(location.search);if(q.has("resolved"))return loadResolved(parseInt(q.get("resolved"),10));
  const id=parseInt(q.get("id"),10);
